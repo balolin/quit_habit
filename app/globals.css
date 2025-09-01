@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to soft minimalist Material Design colors */
+  --background: oklch(0.98 0.005 240); /* #f8fafc - very light blue-gray background */
+  --foreground: oklch(0.2 0.01 240); /* #1e293b - dark slate text */
+  --card: oklch(1 0 0); /* #ffffff - pure white cards with shadows */
+  --card-foreground: oklch(0.2 0.01 240); /* #1e293b - text on cards */
+  --popover: oklch(1 0 0); /* #ffffff - popover background */
+  --popover-foreground: oklch(0.2 0.01 240); /* #1e293b - popover text */
+  --primary: oklch(0.55 0.2 260); /* #6366f1 - indigo primary for Material Design */
+  --primary-foreground: oklch(1 0 0); /* #ffffff - text on primary */
+  --secondary: oklch(0.6 0.15 280); /* #8b5cf6 - purple secondary accent */
+  --secondary-foreground: oklch(1 0 0); /* #ffffff - text on secondary */
+  --muted: oklch(0.96 0.01 240); /* #f1f5f9 - muted backgrounds */
+  --muted-foreground: oklch(0.45 0.01 240); /* #64748b - muted text */
+  --accent: oklch(0.55 0.2 260); /* #6366f1 - accent elements */
+  --accent-foreground: oklch(1 0 0); /* #ffffff - text on accent */
+  --destructive: oklch(0.55 0.2 15); /* #ef4444 - red for destructive actions */
+  --destructive-foreground: oklch(1 0 0); /* #ffffff - text on destructive */
+  --border: oklch(0.92 0.01 240); /* #e2e8f0 - subtle borders */
+  --input: oklch(1 0 0); /* #ffffff - input backgrounds */
+  --ring: oklch(0.55 0.2 260 / 0.3); /* Primary color with opacity for focus rings */
+  --chart-1: oklch(0.55 0.2 260); /* #6366f1 - primary chart color */
+  --chart-2: oklch(0.6 0.15 280); /* #8b5cf6 - secondary chart color */
+  --chart-3: oklch(0.6 0.18 200); /* #06b6d4 - cyan chart color */
+  --chart-4: oklch(0.65 0.15 140); /* #10b981 - emerald chart color */
+  --chart-5: oklch(0.2 0.01 240); /* #1e293b - dark chart color */
+  /* Increased radius for large rounded corners */
+  --radius: 1rem; /* 16px for large rounded corners */
+  --sidebar: oklch(1 0 0); /* #ffffff - white sidebar background */
+  --sidebar-foreground: oklch(0.2 0.01 240); /* #1e293b - sidebar text */
+  --sidebar-primary: oklch(0.55 0.2 260); /* #6366f1 - primary sidebar accent */
+  --sidebar-primary-foreground: oklch(1 0 0); /* #ffffff - text on primary sidebar */
+  --sidebar-accent: oklch(0.6 0.15 280); /* #8b5cf6 - sidebar accent */
+  --sidebar-accent-foreground: oklch(1 0 0); /* #ffffff - text on sidebar accent */
+  --sidebar-border: oklch(0.92 0.01 240); /* #e2e8f0 - sidebar borders */
+  --sidebar-ring: oklch(0.55 0.2 260 / 0.3); /* Sidebar focus rings */
+}
+
+.dark {
+  /* Updated dark mode colors for Material Design */
+  --background: oklch(0.05 0.01 240); /* #0f172a - very dark slate background */
+  --foreground: oklch(0.95 0.01 240); /* #f1f5f9 - light text */
+  --card: oklch(0.08 0.01 240); /* #1e293b - dark card background */
+  --card-foreground: oklch(0.95 0.01 240); /* #f1f5f9 - light text on cards */
+  --popover: oklch(0.08 0.01 240); /* #1e293b - dark popover */
+  --popover-foreground: oklch(0.95 0.01 240); /* #f1f5f9 - light popover text */
+  --primary: oklch(0.65 0.2 260); /* #818cf8 - brighter indigo for dark mode */
+  --primary-foreground: oklch(0.05 0.01 240); /* #0f172a - dark text on primary */
+  --secondary: oklch(0.7 0.15 280); /* #a78bfa - brighter purple for dark mode */
+  --secondary-foreground: oklch(0.05 0.01 240); /* #0f172a - dark text on secondary */
+  --muted: oklch(0.12 0.01 240); /* #334155 - dark muted background */
+  --muted-foreground: oklch(0.7 0.01 240); /* #cbd5e1 - muted text in dark mode */
+  --accent: oklch(0.65 0.2 260); /* #818cf8 - bright accent for dark mode */
+  --accent-foreground: oklch(0.05 0.01 240); /* #0f172a - dark text on accent */
+  --destructive: oklch(0.6 0.2 15); /* #f87171 - red for dark mode */
+  --destructive-foreground: oklch(0.95 0.01 240); /* #f1f5f9 - light text on destructive */
+  --border: oklch(0.15 0.01 240); /* #475569 - dark borders */
+  --input: oklch(0.08 0.01 240); /* #1e293b - dark input background */
+  --ring: oklch(0.65 0.2 260 / 0.3); /* Focus ring for dark mode */
+  --chart-1: oklch(0.65 0.2 260); /* Bright chart colors for dark mode */
+  --chart-2: oklch(0.7 0.15 280);
+  --chart-3: oklch(0.65 0.18 200);
+  --chart-4: oklch(0.7 0.15 140);
+  --chart-5: oklch(0.95 0.01 240);
+  --sidebar: oklch(0.08 0.01 240); /* #1e293b - dark sidebar */
+  --sidebar-foreground: oklch(0.95 0.01 240); /* #f1f5f9 - light sidebar text */
+  --sidebar-primary: oklch(0.65 0.2 260); /* #818cf8 - bright primary in sidebar */
+  --sidebar-primary-foreground: oklch(0.05 0.01 240); /* #0f172a - dark text on primary */
+  --sidebar-accent: oklch(0.7 0.15 280); /* #a78bfa - bright accent in sidebar */
+  --sidebar-accent-foreground: oklch(0.05 0.01 240); /* #0f172a - dark text on accent */
+  --sidebar-border: oklch(0.15 0.01 240); /* #475569 - dark sidebar borders */
+  --sidebar-ring: oklch(0.65 0.2 260 / 0.3); /* Sidebar focus ring */
+}
+
+@theme inline {
+  /* Updated font variables to use Changa instead of Geist */
+  --font-sans: var(--font-changa);
+  --font-mono: var(--font-changa);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added Material Design utility classes */
+@layer utilities {
+  .material-shadow {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+
+  .material-shadow-md {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  .material-shadow-lg {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+
+  .spacing-xs {
+    margin: 0.5rem;
+  } /* 8px */
+  .spacing-sm {
+    margin: 1rem;
+  } /* 16px */
+  .spacing-md {
+    margin: 1.5rem;
+  } /* 24px */
+
+  .gap-xs {
+    gap: 0.5rem;
+  } /* 8px */
+  .gap-sm {
+    gap: 1rem;
+  } /* 16px */
+  .gap-md {
+    gap: 1.5rem;
+  } /* 24px */
+}
